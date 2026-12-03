@@ -8,22 +8,25 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts: Inter & Chakra Petch for Cyber Gaming Feel -->
-    <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Google Fonts: Tam Türkçe Karakter Destekli Inter ve Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
     <!-- Tone.js for Procedural Web Audio Effects -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
 
     <style>
         body {
-            font-family: 'Inter', sans-serif;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
             background: radial-gradient(circle at top right, #1e1b4b, #0f172a 60%, #020617);
             color: #f8fafc;
             min-height: 100vh;
             overflow-x: hidden;
         }
 
+        /* Tam Türkçe karakter destekli (İ, ı, ğ, ü, ş, ö, ç) teknolojik başlık fontu */
         .font-cyber {
-            font-family: 'Chakra Petch', sans-serif;
+            font-family: 'Space Grotesk', 'Inter', sans-serif;
         }
 
         /* Subtle cyber grid background */
@@ -484,6 +487,7 @@
 
         // ==========================================
         // 2. CURRICULUM CASE DATA (BTY.6.4.1 a, b, c, ç)
+        // Tüm seçenekler dengeli ve eşit uzunlukta tasarlanmıştır.
         // ==========================================
         const casesData = [
             {
@@ -517,9 +521,9 @@
                         requireHotspot: true,
                         question: "Kerem'in ekranında tespit ettiğin bu durumdaki temel güvenlik riski nedir?",
                         options: [
-                            { text: "Sahte (oltalama/phishing) bağlantı üzerinden hesap şifresinin çalınma riski", correct: true },
-                            { text: "Bilgisayar ekranının parlaklığının göz yorması riski", correct: false },
-                            { text: "Oyun sesinin çok yüksek çıkması nedeniyle kulaklık bozulma riski", correct: false }
+                            { text: "Sahte oltalama bağlantısı üzerinden hesap şifresinin ele geçirilme riski", correct: true },
+                            { text: "Bilgisayar ekranının aşırı ısınarak donanım arızası oluşturma riski", correct: false },
+                            { text: "Oyun sunucusunun yoğunluktan dolayı geçici olarak kapanma riski", correct: false }
                         ],
                         feedbackCorrect: "Harika tespit! Tanınmayan adreslerden gelen 'bedava ödül' bağlantıları kullanıcıların şifrelerini çalmayı hedefleyen oltalama (phishing) riskidir.",
                         feedbackWrong: "Tekrar düşün! Mesajdaki sahte internet adresi (URL) Kerem'in şifresini ele geçirmek için hazırlanmış bir oltalama tuzağıdır."
@@ -530,9 +534,9 @@
                         requireHotspot: false,
                         question: "Sahte site kurarak Kerem'in şifresini ele geçiren kişinin yaptığı eylem hangi kategoriye girer?",
                         options: [
-                            { text: "Basit bir oyun şakasıdır, hiçbir yaptırımı yoktur", correct: false },
-                            { text: "Bilişim Suçu: Bilişim yoluyla dolandırıcılık ve bilişim sistemine yetkisiz erişim", correct: true },
-                            { text: "Sadece görgü kurallarına aykırı küçük bir nezaketsizliktir", correct: false }
+                            { text: "Oyun içi kurallara aykırı olan basit bir centilmenlik ihlali", correct: false },
+                            { text: "Bilişim yoluyla dolandırıcılık ve bilişim sistemine yetkisiz erişim suçu", correct: true },
+                            { text: "İnternet tarayıcısından kaynaklanan teknik bir bağlantı hatası", correct: false }
                         ],
                         feedbackCorrect: "Doğru! Başkasının hesabını hileli yöntemlerle ele geçirmek yasalara göre bilişim suçudur.",
                         feedbackWrong: "Dikkat! Şifre çalarak başkasının hesabına girmek sadece şaka değil, yasalarla cezalandırılan bir bilişim suçudur."
@@ -543,9 +547,9 @@
                         requireHotspot: false,
                         question: "Kerem olay yaşanmadan önce hangi güvenlik önlemlerini alsaydı hesabı çalınmazdı?",
                         options: [
-                            { text: "Şifresini doğum tarihi yapıp tüm arkadaşlarıyla paylaşsaydı", correct: false },
-                            { text: "Bağlantı adresini (URL) kontrol etseydi ve İki Aşamalı Doğrulama (2FA) açsaydı", correct: true },
-                            { text: "Bilgisayarını hiç kapatmadan sürekli açık bıraksaydı", correct: false }
+                            { text: "Şifresini kolay hatırlanır yapıp yakın arkadaşlarıyla paylaşsaydı", correct: false },
+                            { text: "Bağlantı adresini kontrol etseydi ve İki Aşamalı Doğrulama açsaydı", correct: true },
+                            { text: "Oyun sohbet penceresini gizleyip bilgisayarını yeniden başlatsaydı", correct: false }
                         ],
                         feedbackCorrect: "Mükemmel kalkan! İki Aşamalı Doğrulama (2FA) açık olsaydı, saldırgan şifreyi bilse bile telefona gelen onay kodu olmadan hesaba giremezdi.",
                         feedbackWrong: "Yanlış seçim! Hesapları korumanın en etkili yolu şüpheli linklere tıklamamak ve İki Aşamalı Doğrulama (2FA) kullanmaktır."
@@ -556,9 +560,9 @@
                         requireHotspot: false,
                         question: "Hesabının çalındığını fark eden Kerem'in güvenlik açısından yapması gereken ilk doğru hamle nedir?",
                         options: [
-                            { text: "Saldırgana mesaj atıp şifresini geri vermesi için yalvarmak", correct: false },
-                            { text: "Güvenli bir cihazdan şifresini yenilemek, aktif oturumları kapatmak ve ailesine/platform desteğine bildirmek", correct: true },
-                            { text: "Hiçbir şey yapmadan yeni bir hesap açıp eski hesabını unutmak", correct: false }
+                            { text: "Saldırgana mesaj göndererek şifresini geri vermesi için ikna etmeye çalışmak", correct: false },
+                            { text: "Güvenli bir cihazdan şifresini yenilemek, oturumları kapatmak ve destek ekibine bildirmek", correct: true },
+                            { text: "Olayı kimseye söylemeden yeni bir hesap açıp eski hesabını tamamen unutmak", correct: false }
                         ],
                         feedbackCorrect: "Tam isabet! Ele geçirilen hesaplarda hemen parola yenilenmeli, tüm cihazlardaki oturumlar sonlandırılmalı ve destek ekibine başvurulmalıdır.",
                         feedbackWrong: "Güvenlik açısından saldırganla pazarlık yapılmaz; hemen güvenli bir cihazdan şifre değiştirilip hesap kurtarma adımları başlatılmalıdır."
@@ -592,9 +596,9 @@
                         requireHotspot: true,
                         question: "Okul bilgisayarında yaşanan bu olaydaki temel güvenlik riski nedir?",
                         options: [
-                            { text: "Ortak kullanılan cihazda oturumun açık bırakılması ve kişisel verilerin yetkisiz kişilere açılması", correct: true },
-                            { text: "Klavye tuşlarının tozlanması riski", correct: false },
-                            { text: "Okul internetinin yavaşlaması riski", correct: false }
+                            { text: "Ortak cihazda oturumun açık bırakılması ve verilerin yetkisiz kişilere açılması", correct: true },
+                            { text: "Okul internet ağının yoğun kullanım nedeniyle geçici olarak yavaşlaması", correct: false },
+                            { text: "Bilgisayar monitörünün uzun süre açık kalarak enerji tüketimini artırması", correct: false }
                         ],
                         feedbackCorrect: "Çok doğru! Ortak kullanılan bilgisayarlarda oturumu açık bırakmak kişisel bilgilerimizi savunmasız bırakır.",
                         feedbackWrong: "Tekrar bak! Selin'in ortak bilgisayarda hesabını kapatmadan kalkması kişisel verilerinin başkalarının eline geçmesine yol açtı."
@@ -605,9 +609,9 @@
                         requireHotspot: false,
                         question: "Mert'in, Selin'in özel e-postalarına izinsiz girip mesajlarını yayması bilişim etiği ve hukuku açısından nedir?",
                         options: [
-                            { text: "Bilişim Suçu: Bilişim sistemine yetkisiz erişim ve kişisel verilerin hukuka aykırı yayılması", correct: true },
-                            { text: "Selin unuttuğu için Mert'in tamamen haklı olduğu bir durumdur", correct: false },
-                            { text: "Sadece donanım hatasıdır", correct: false }
+                            { text: "Bilişim sistemine yetkisiz erişim ve kişisel verilerin hukuka aykırı yayılması suçu", correct: true },
+                            { text: "Selin hesabını kapatmayı unuttuğu için sorumluluğun tamamen Selin'e ait olması", correct: false },
+                            { text: "Okul laboratuvarındaki yazılımlardan kaynaklanan basit bir senkronizasyon hatası", correct: false }
                         ],
                         feedbackCorrect: "Kesinlikle! Bir hesabın açık unutulması başkasına o hesaba girme hakkı vermez. Özel yazışmaları izinsiz okumak ve yaymak bilişim suçudur.",
                         feedbackWrong: "Unutma: Kapısı açık kalmış bir eve izinsiz girmek nasıl suçsa, açık unutulmuş bir dijital hesaba girip mesajları yaymak da bilişim suçudur."
@@ -618,9 +622,9 @@
                         requireHotspot: false,
                         question: "BT sınıfı gibi ortak bilgisayarları kullanırken hangi güvenlik önlemini almalıyız?",
                         options: [
-                            { text: "Ders bitiminde oturumu kapatmalıyız.", correct: true },
-                            { text: "Tarayıcının 'Şifremi Kaydet' butonuna basmalıyız", correct: false },
-                            { text: "Sadece ekranı kapatıp bilgisayar açıkken sınıftan çıkmalıyız", correct: false }
+                            { text: "İşimiz bittiğinde hesaptan çıkış yapmalı ve tarayıcı geçmişini temizlemeliyiz", correct: true },
+                            { text: "Sonraki derste kolay girmek için tarayıcının şifre kaydetme özelliğini açmalıyız", correct: false },
+                            { text: "Sadece ekranın güç düğmesine basıp bilgisayar açıkken sınıftan ayrılmalıyız", correct: false }
                         ],
                         feedbackCorrect: "Harika! Ortak cihazlarda işimiz bitince veya ders sonunda 'Çıkış Yap' (Oturumu Kapat) diyerek hesabımızı kapatmak en güvenli yöntemdir.",
                         feedbackWrong: "Ortak bilgisayarlarda şifre kaydetmek veya sadece monitörü kapatmak hesabını korumaz; mutlaka oturumu kapatmalısın."
@@ -631,9 +635,9 @@
                         requireHotspot: false,
                         question: "Bu olay yaşandıktan sonra güvenlik önlemleri açısından nasıl bir yol izlenmelidir?",
                         options: [
-                            { text: "Paylaşılan görüntülerin silinmesi sağlanmalı, şifre değiştirilmeli ve durum öğretmene/okul yönetimine bildirilmeli", correct: true },
-                            { text: "Selin de Mert'in şifresini bulup aynısını ona yapmalı", correct: false },
-                            { text: "Bir daha hiç bilgisayar kullanmamalı", correct: false }
+                            { text: "Paylaşılan görüntüler sildirilmeli, şifre değiştirilmeli ve durum öğretmene bildirilmeli", correct: true },
+                            { text: "Selin de Mert'in şifresini ele geçirerek aynı şekilde onun mesajlarını paylaşmalı", correct: false },
+                            { text: "Olayın büyümemesi için kimseye haber vermeden e-posta hesabı tamamen kapatılmalı", correct: false }
                         ],
                         feedbackCorrect: "Doğru değerlendirme! İhlale aynı hatayla karşılık verilmez; zarar durdurulur, parola yenilenir ve yetkili yetişkinlere bilgi verilir.",
                         feedbackWrong: "Yanlış yaklaşım! Güvenlik ihlallerinde misilleme yapılmaz; hesap güvenliği yenilenir ve öğretmene bilgi verilir."
@@ -667,9 +671,9 @@
                         requireHotspot: true,
                         question: "Arda'nın güvenilir olmayan siteden korsan (.exe) dosyası indirmesindeki güvenlik riski nedir?",
                         options: [
-                            { text: "Cihaza zararlı yazılım (virüs / fidye yazılımı) bulaşması ve dosyaların ele geçirilmesi riski", correct: true },
-                            { text: "Farenin pilinin hızlı bitmesi riski", correct: false },
-                            { text: "İnternet tarayıcısının renginin değişmesi riski", correct: false }
+                            { text: "Cihaza zararlı fidye yazılımı bulaşması ve kişisel dosyaların şifrelenmesi riski", correct: true },
+                            { text: "Oyun grafiklerinin yüksek çözünürlük nedeniyle ekrana sığmaması riski", correct: false },
+                            { text: "İndirme işlemi sırasında bilgisayarın uyku moduna geçerek durması riski", correct: false }
                         ],
                         feedbackCorrect: "Doğru! Korsan ve 'crack' yazılımların içine gizlenen zararlı kodlar bilgisayardaki tüm verileri şifreleyebilir veya çalabilir.",
                         feedbackWrong: "Tekrar düşün! Bilinmeyen kaynaklardan indirilen korsan programlar zararlı yazılımların en yaygın bulaşma yoludur."
@@ -680,9 +684,9 @@
                         requireHotspot: false,
                         question: "Dosyaları kilitleyip açmak için para (fidye) isteyen yazılımı yayan kişilerin eylemi nedir?",
                         options: [
-                            { text: "Bilişim Suçu: Zararlı yazılım yayma, bilişim sistemini engelleme ve şantaj/dolandırıcılık", correct: true },
-                            { text: "Yasal bir yazılım geliştirme yarışmasıdır", correct: false },
-                            { text: "Sadece telif hakkı ödülüdür", correct: false }
+                            { text: "Zararlı yazılım yayma, bilişim sistemini engelleme ve şantaj bilişim suçu", correct: true },
+                            { text: "Oyun yapımcılarının telif haklarını korumak için uyguladığı yasal bir ceza", correct: false },
+                            { text: "Antivirüs programının dosyaları yedeklemek amacıyla yaptığı otomatik işlem", correct: false }
                         ],
                         feedbackCorrect: "Tam isabet! Fidye yazılımları (Ransomware) ile sistemleri kilitlemek ve para talep etmek ağır bir bilişim suçudur.",
                         feedbackWrong: "Başkasının verilerini kilitleyip para istemek hem sistemi engelleme hem de şantaj kapsamında bilişim suçudur."
@@ -693,9 +697,9 @@
                         requireHotspot: false,
                         question: "Zararlı yazılımlardan korunmak için hangi güvenlik önlemlerini almalıyız?",
                         options: [
-                            { text: "Yalnızca resmi uygulama mağazalarını kullanmalı, güncel antivirüs bulundurmalı ve önemli dosyaları yedeklemeliyiz", correct: true },
-                            { text: "Site uyarı verirse antivirüs programını hemen kapatmalıyız", correct: false },
-                            { text: "Her bulduğumuz ücretsiz dosyayı indirip denemeliyiz", correct: false }
+                            { text: "Resmi mağazaları kullanmalı, güncel antivirüs bulundurmalı ve yedekleme yapmalıyız", correct: true },
+                            { text: "Kurulum uyarı verirse antivirüs programını geçici olarak devre dışı bırakmalıyız", correct: false },
+                            { text: "Ücretsiz sunulan tüm oyun eklentilerini farklı klasörlere indirip denemeliyiz", correct: false }
                         ],
                         feedbackCorrect: "Süper! Resmi kaynaklar, aktif antivirüs ve düzenli yedekleme zararlı yazılımlara karşı en güçlü üçlü kalkandır.",
                         feedbackWrong: "Bir site 'antivirüsü kapatın' diyorsa o dosya büyük ihtimalle zararlıdır! Her zaman resmi mağazaları ve antivirüsü kullanmalıyız."
@@ -706,9 +710,9 @@
                         requireHotspot: false,
                         question: "Fidye yazılımı bulaşıp ekranda '5000 TL gönder' mesajı çıktığında ilk olarak ne yapılmalıdır?",
                         options: [
-                            { text: "Bilgisayarın internet bağlantısı kesilmeli, kesinlikle ödeme yapılmamalı ve bir uzmandan destek alınmalı", correct: true },
-                            { text: "İstenen para hemen gönderilmeli", correct: false },
-                            { text: "Aynı dosya arkadaşlara da gönderilerek test edilmeli", correct: false }
+                            { text: "İnternet bağlantısı kesilmeli, ödeme yapılmamalı ve bir uzmandan destek alınmalı", correct: true },
+                            { text: "Fotoğrafların silinmemesi için istenen tutar saldırganın hesabına yatırılmalı", correct: false },
+                            { text: "Sorunun kaynağını anlamak için aynı kurulum dosyası başka cihazda denenmeli", correct: false }
                         ],
                         feedbackCorrect: "Harika değerlendirme! İnterneti kesmek zararlı yazılımın yayılmasını durdurur; ödeme yapmak ise dosyaların açılacağını garanti etmez.",
                         feedbackWrong: "Saldırganlara asla ödeme yapılmamalıdır. İlk adım internet bağlantısını kesip bir yetişkin veya bilişim uzmanından yardım almaktır."
@@ -742,9 +746,9 @@
                         requireHotspot: true,
                         question: "Ece'nin arkadaşının fotoğrafını izinsiz paylaşmasındaki temel risk nedir?",
                         options: [
-                            { text: "Kişisel mahremiyetin ihlal edilmesi ve görüntünün kontrolsüz şekilde yayılma riski", correct: true },
-                            { text: "Telefon kamerasının çözünürlüğünün düşmesi riski", correct: false },
-                            { text: "Sosyal medya uygulamasının kapanması riski", correct: false }
+                            { text: "Kişisel mahremiyetin ihlal edilmesi ve görüntünün kontrolsüz yayılma riski", correct: true },
+                            { text: "Sosyal medya uygulamasının veri kotasını hızlı şekilde tüketme riski", correct: false },
+                            { text: "Telefon kamerasının çekim kalitesinin zamanla düşmeye başlama riski", correct: false }
                         ],
                         feedbackCorrect: "Doğru! Dijital ortama yüklenen bir fotoğraf ekran görüntüsü alınarak saniyeler içinde kontrolsüzce yayılabilir.",
                         feedbackWrong: "Başkasının görüntüsünü izinsiz paylaşmak kişisel mahremiyet ve dijital güvenlik riski oluşturur."
@@ -755,9 +759,9 @@
                         requireHotspot: false,
                         question: "Bu olayda Ece'nin davranışı öncelikle hangi kapsamda değerlendirilir?",
                         options: [
-                            { text: "Bilişim Etiği İhlali (Dijital saygı ve rıza kuralına aykırılık; ısrarla yayılırsa kişisel veri suçuna dönüşür)", correct: true },
-                            { text: "Tamamen normal ve etik bir arkadaşlık davranışıdır", correct: false },
-                            { text: "Fidye yazılımı saldırısıdır", correct: false }
+                            { text: "Dijital saygı ve rıza kuralına aykırı olan bir bilişim etiği ihlali", correct: true },
+                            { text: "Arkadaşlar arasında şakalaşma kapsamında değerlendirilen doğal bir davranış", correct: false },
+                            { text: "Bilişim sistemlerinin çalışmasını durdurmaya yönelik teknik bir saldırı", correct: false }
                         ],
                         feedbackCorrect: "Çok iyi ayırt ettin! Başkasının izni olmadan fotoğraf paylaşmak dijital etik (mahremiyet ve onay) ihlalidir; ısrar ve küçük düşürme sürerse bilişim suçuna dönüşür.",
                         feedbackWrong: "Dijital ortamda başkalarına saygı ve izin alma kuralını çiğnemek bilişim etiği ihlalidir."
@@ -768,9 +772,9 @@
                         requireHotspot: false,
                         question: "Sosyal medyada mahremiyeti korumak için hangi güvenlik ve etik önlemi alınmalıdır?",
                         options: [
-                            { text: "Başkalarına ait görselleri paylaşmadan önce açık izin (onay) almak ve hesap gizlilik ayarlarını sınırlamak", correct: true },
-                            { text: "Hesabı herkese açık yapıp konum bilgisini eklemek", correct: false },
-                            { text: "Fotoğrafları isim etiketleyerek tüm internete açmak", correct: false }
+                            { text: "Görselleri paylaşmadan önce açık izin almak ve hesap gizliliğini sınırlamak", correct: true },
+                            { text: "Profil hesabını herkese açık tutarak konum bilgilerini düzenli paylaşmak", correct: false },
+                            { text: "Fotoğrafları yalnızca yirmi dört saatlik hikaye bölümünde yayınlamak", correct: false }
                         ],
                         feedbackCorrect: "Harika! Paylaşım öncesi açık izin istemek ve hesap gizliliğini 'Sadece Onaylı Takipçiler' yapmak mahremiyeti korur.",
                         feedbackWrong: "Dijital mahremiyet için hem başkalarından izin almalı hem de hesap gizlilik ayarlarını kapalı tutmalıyız."
@@ -781,9 +785,9 @@
                         requireHotspot: false,
                         question: "Can rahatsız olduğunu söyledikten sonra Ece'nin fotoğrafı silmesini güvenlik açısından nasıl değerlendirirsin?",
                         options: [
-                            { text: "Hatayı fark edip içeriği kaldırması doğru bir adımdır; ancak ekran görüntüsü alınmış olabileceği için dijital ayak izi riski unutulmamalıdır", correct: true },
-                            { text: "Silmesine hiç gerek yoktu, arkadaş arasında olur", correct: false },
-                            { text: "Sildikten sonra tekrar paylaşmalıdır", correct: false }
+                            { text: "İçeriği kaldırması doğru bir adımdır ancak ekran görüntüsü riski unutulmamalıdır", correct: true },
+                            { text: "Fotoğraf zaten komik olduğu için Can'ı ikna edip yayında tutması daha doğrudur", correct: false },
+                            { text: "Silme işlemi yapıldığı için görüntünün kopyalanma ihtimali tamamen ortadan kalkmıştır", correct: false }
                         ],
                         feedbackCorrect: "Mükemmel analiz! İçeriği hemen kaldırmak etik açıdan doğru bir telafidir; fakat internette paylaşılan her şeyin iz bırakabileceği unutulmamalıdır.",
                         feedbackWrong: "İçeriği silmek doğru bir telafi adımıdır, ancak internette 'silinen' bir görüntünün bile kopyalanmış olabileceği riski her zaman vardır."
@@ -817,9 +821,9 @@
                         requireHotspot: true,
                         question: "Deniz'in karşılaştığı bu mesajlardaki güvenlik riski nedir?",
                         options: [
-                            { text: "Siber zorbalık, tehdit ve şantaj yoluyla kişisel hesap bilgilerinin ele geçirilmeye çalışılması", correct: true },
-                            { text: "Telefon şarjının azalması riski", correct: false },
-                            { text: "Mesaj fontunun küçük görünmesi riski", correct: false }
+                            { text: "Siber zorbalık ve şantaj yoluyla kişisel hesap bilgilerinin ele geçirilme riski", correct: true },
+                            { text: "Arka planda çalışan mesajlaşma uygulamasının bataryayı hızlı tüketme riski", correct: false },
+                            { text: "Sınıf sohbet grubundaki mesaj bildirimlerinin geçici olarak sessize alınma riski", correct: false }
                         ],
                         feedbackCorrect: "Doğru! Dijital ortamda korkutma, tehdit ve şantaj yoluyla şifre istemek ciddi bir siber zorbalık ve güvenlik riskidir.",
                         feedbackWrong: "Bu mesajlarda tehdit ve şantaj yoluyla Deniz'in hesap şifresi ele geçirilmeye çalışılıyor."
@@ -830,9 +834,9 @@
                         requireHotspot: false,
                         question: "Dijital ortamda bir kişiyi tehdit etmek, hakaret etmek ve şantaj yapmak hangi kapsama girer?",
                         options: [
-                            { text: "Bilişim Suçu: Siber zorbalık kapsamında tehdit, hakaret ve şantaj suçu", correct: true },
-                            { text: "Sadece ekran süresi kuralı ihlalidir", correct: false },
-                            { text: "İnternet hız testi hatasıdır", correct: false }
+                            { text: "Siber zorbalık kapsamında değerlendirilen tehdit, hakaret ve şantaj bilişim suçu", correct: true },
+                            { text: "Sosyal medya platformlarının topluluk kurallarına aykırı basit bir nezaket hatası", correct: false },
+                            { text: "Anonim hesaplar üzerinden yapıldığı için yasal sorumluluğu bulunmayan bir şaka", correct: false }
                         ],
                         feedbackCorrect: "Tam isabet! Tehdit, hakaret ve şantaj gerçek hayatta olduğu gibi dijital ortamda da kanunlarla cezalandırılan bilişim suçlarıdır.",
                         feedbackWrong: "İnternette anonim bir hesap arkasına saklanmak tehdit ve şantajı suç olmaktan çıkarmaz."
@@ -843,9 +847,9 @@
                         requireHotspot: false,
                         question: "Tanımadığımız kişilerden gelen bu tür mesajları önlemek için hangi ayarı yapmalıyız?",
                         options: [
-                            { text: "Gizlilik ayarlarından mesaj ve arkadaşlık isteklerini 'Sadece Tanıdıklarım/Arkadaşlarım' olarak sınırlamak", correct: true },
-                            { text: "Profilimizi herkese açık yapıp telefon numaramızı biyografiye yazmak", correct: false },
-                            { text: "Gelen her mesaj isteğini otomatik kabul etmek", correct: false }
+                            { text: "Gizlilik ayarlarından mesaj isteklerini yalnızca tanıdıklarla sınırlandırmak", correct: true },
+                            { text: "Profil bilgilerimizi herkese açık yaparak iletişim adresimizi görünür kılmak", correct: false },
+                            { text: "Tanımadığımız hesaplardan gelen tüm mesaj isteklerini onaylayarak kontrol etmek", correct: false }
                         ],
                         feedbackCorrect: "Harika! Gizlilik ayarlarını sıkılaştırmak tanımadığımız kişilerin bize doğrudan ulaşmasını engeller.",
                         feedbackWrong: "Profil gizliliğini sınırlamak tanımadığımız kişilerin mesaj göndermesini engelleyen en temel önlemdir."
@@ -856,9 +860,9 @@
                         requireHotspot: false,
                         question: "Siber zorbalık ve şantajla karşılaşan Deniz güvenlik açısından nasıl davranmalıdır?",
                         options: [
-                            { text: "Zorbayla tartışmadan mesajların ekran görüntüsünü (kanıt) almalı, hesabı şikayet edip engellemeli ve ailesine/öğretmenine göstermeli", correct: true },
-                            { text: "Korkup şifresini hemen göndermeli", correct: false },
-                            { text: "Mesajları silip kimseye söylemeden tek başına korkuyla beklemeli", correct: false }
+                            { text: "Tartışmadan ekran görüntüsü almalı, hesabı engellemeli ve ailesine bildirmeli", correct: true },
+                            { text: "Yalan haber yayılmasını önlemek için oyun şifresini geçici olarak paylaşmalı", correct: false },
+                            { text: "Tüm yazışmaları hemen silerek olayı kimseye anlatmadan kendi başına çözmeli", correct: false }
                         ],
                         feedbackCorrect: "Mükemmel! Asla boyun eğmemeli, kanıtları (ekran görüntüsü) saklamalı, kişiyi engelleyip durumu güvendiğimiz yetişkinlere bildirmeliyiz.",
                         feedbackWrong: "Zorbaya şifre vermek sorunu büyütür! Kanıtları ekran görüntüsüyle kaydedip engellemek ve yetişkinlerden yardım istemek gerekir."
